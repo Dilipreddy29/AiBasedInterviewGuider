@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0B0B0F;
+    --bg-secondary: #121218;
+    --gold-accent: #C6A769;
+    --gold-hover: #E0C48F;
+    --gold-soft: rgba(198, 167, 105, 0.1);
+    --glass-bg: rgba(18, 18, 24, 0.7);
+    --glass-border: rgba(198, 167, 105, 0.2);
+  }
+}
+
+@layer base {
+  /* ── Global Styles ── */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Pages outside of InterviewRoom need this to allow scroll */
+  body.allow-scroll {
+    overflow: auto;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-accent);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-hover);
+}
+
+/* ── Custom Utilities ── */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-2xl border rounded-2xl shadow-2xl;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+
+  .premium-border {
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 20px var(--gold-soft);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--gold-accent), var(--gold-hover));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-btn {
+    background: linear-gradient(135deg, #1A1A1F, #2A2A35);
+    border: 1px solid var(--gold-accent);
+    @apply text-white font-semibold py-3 px-8 rounded-xl transition-all duration-500 
+           shadow-lg shadow-black/50 hover:border-white hover:scale-[1.02]
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .gold-btn {
+    background: linear-gradient(135deg, var(--gold-accent), #9A7B3F);
+    @apply text-black font-bold py-3 px-8 rounded-xl transition-all duration-300
+           hover:scale-[1.05] active:scale-[0.95];
+    box-shadow: 0 4px 24px rgba(198, 167, 105, 0.25);
+  }
+  .gold-btn:hover {
+    box-shadow: 0 6px 32px rgba(198, 167, 105, 0.45);
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white 
+           placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gold-accent/50 
+           focus:border-gold-accent/50 transition-all duration-300;
+  }
+
+  .nav-link {
+    @apply text-gray-400 hover:text-white transition-colors duration-200 font-medium;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .badge-gold {
+    /* Use CSS var for rgba alpha — @apply bg-gold-soft fails with rgba tokens */
+    @apply badge text-gold-accent border border-gold-accent/30;
+    background: var(--gold-soft);
+  }
+
+  .skeleton {
+    @apply bg-white/5 rounded-lg animate-pulse;
+  }
+
+  .recording-dot {
+    width: 10px;
+    height: 10px;
+    background: #dc2626;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.8);
+    flex-shrink: 0;
+    /* Use CSS-defined keyframe from tailwind config */
+    animation: recPulse 1.4s ease-in-out infinite;
+  }
+
+  /* ── Slim custom scrollbar for analytics panels ── */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 167, 105, 0.45) transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(198, 167, 105, 0.45);
+    border-radius: 4px;
+  }
+
+  /* ── Premium glow ring replacing dashed FaceOverlay border ── */
+  .face-glow-ring {
+    width: 260px;
+    height: 330px;
+    border: 2px solid rgba(198, 167, 105, 0.35);
+    border-radius: 130px;
+    pointer-events: none;
+    animation: glowRing 2.5s ease-in-out infinite;
+  }
+  .face-glow-ring.is-recording {
+    border-color: rgba(198, 167, 105, 0.8);
+  }
+}
+
+/* ── Page Transitions ── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* ── Screen Reader Only (Accessibility) ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Toastify overrides for dark theme ── */
+.Toastify__toast-container {
+  z-index: 99999 !important;
+}
+.Toastify__toast {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+}
